@@ -1,0 +1,290 @@
+/* ──────────────────── BUTTONS ──────────────────── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 24px;
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 14px;
+  border-radius: var(--radius-button);
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  text-decoration: none;
+}
+
+.btn-primary {
+  background-color: var(--ta-green);
+  color: white;
+  border: 1px solid var(--ta-green);
+  box-shadow: var(--border-glow);
+}
+
+.btn-primary:hover {
+  background-color: var(--ta-green-dark);
+  border-color: var(--ta-green-dark);
+  transform: translateY(-1px);
+}
+
+.btn-secondary {
+  background-color: transparent;
+  color: var(--ta-green);
+  border: 1px solid var(--ta-green-border);
+}
+
+.btn-secondary:hover {
+  border-color: var(--ta-green);
+  background-color: var(--ta-green-subtle);
+  transform: translateY(-1px);
+}
+
+.btn-text {
+  color: var(--muted-text);
+  padding: 8px;
+  border-radius: 6px;
+}
+
+.btn-text:hover {
+  color: var(--text);
+  background-color: rgba(21, 29, 23, 0.05);
+}
+
+.btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  transform: none !important;
+}
+
+/* ──────────────────── CARDS ──────────────────── */
+.card {
+  background-color: var(--card-bg);
+  border-radius: var(--radius-card);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-soft);
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.card:hover {
+  border-color: var(--border-medium);
+}
+
+.card-padding {
+  padding: 24px;
+}
+
+/* ──────────────────── HEADER ──────────────────── */
+.header {
+  height: 72px;
+  background-color: white;
+  border-bottom: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.header-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.brand {
+  font-family: var(--font-heading);
+  font-size: 32px;
+  font-weight: 400;
+  color: var(--text-ink);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.035em;
+}
+
+.brand-green {
+  color: var(--ta-green);
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.nav-link {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background-color: transparent;
+  border: 1px solid transparent;
+  color: var(--muted-text);
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-family: var(--font-heading);
+  font-size: 14px;
+  font-weight: 400;
+  letter-spacing: 0.055em;
+  text-transform: uppercase;
+  transition: all 0.2s ease;
+  text-decoration: none;
+}
+
+.nav-link:hover {
+  color: var(--text);
+  background-color: rgba(21, 29, 23, 0.05);
+}
+
+.nav-link.active {
+  background-color: var(--ta-green-subtle);
+  border-color: var(--ta-green-border);
+  color: var(--ta-green);
+}
+
+/* ──────────────────── CHIPS ──────────────────── */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: var(--radius-chip);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  border: 1px solid var(--ta-green-border);
+  color: var(--ta-green-dark);
+  background-color: var(--ta-green-subtle);
+  white-space: nowrap;
+}
+
+.chip-selectable {
+  cursor: pointer;
+  background-color: white;
+  color: var(--text);
+  border-color: var(--border-medium);
+  transition: all 0.2s ease;
+  user-select: none;
+}
+
+.chip-selectable:hover {
+  background-color: var(--page-bg);
+  border-color: var(--ta-green-border);
+}
+
+.chip-selectable.active {
+  background-color: var(--ta-green);
+  color: white;
+  border-color: var(--ta-green);
+}
+
+.chip-neutral {
+  background-color: rgba(21, 29, 23, 0.05);
+  border-color: var(--border-subtle);
+  color: var(--muted-text);
+}
+
+.chip-danger {
+  background-color: rgba(211, 106, 88, 0.12);
+  border-color: rgba(211, 106, 88, 0.52);
+  color: var(--ta-red);
+}
+
+/* ──────────────────── KICKER LABELS ──────────────────── */
+.kicker {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ta-green);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+/* ──────────────────── FORMS ──────────────────── */
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 1rem;
+}
+
+.form-label {
+  font-family: var(--font-heading);
+  font-size: 16px;
+  color: var(--ta-green);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.form-input, .form-select {
+  padding: 10px 12px;
+  border: 1px solid var(--border-medium);
+  border-radius: 8px;
+  font-family: var(--font-body);
+  font-size: 14px;
+  background-color: white;
+  color: var(--text);
+  width: 100%;
+  transition: all 0.2s ease;
+}
+
+.form-input::placeholder {
+  color: var(--muted-text);
+}
+
+.form-input:focus, .form-select:focus {
+  outline: none;
+  border-color: var(--ta-green);
+  box-shadow: inset 0 0 0 1px var(--ta-green), 0 0 0 3px rgba(79, 159, 104, 0.18);
+}
+
+/* ──────────────────── CHECKBOX ──────────────────── */
+input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--ta-green);
+  cursor: pointer;
+}
+
+/* ──────────────────── META FIELD ──────────────────── */
+.meta-label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--muted-text);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 2px;
+}
+
+.meta-value {
+  font-size: 14px;
+  color: var(--text);
+  line-height: 1.4;
+}
+
+/* ──────────────────── REPEAT OFFENDER NOTICE ──────────────────── */
+.repeat-notice {
+  margin-top: 6px;
+  padding: 6px 8px;
+  background-color: rgba(211, 106, 88, 0.08);
+  border: 1px solid rgba(211, 106, 88, 0.36);
+  border-radius: 8px;
+  font-size: 12px;
+  color: var(--ta-red);
+}
+
+.repeat-notice a {
+  color: var(--ta-red);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* ──────────────────── RESPONSIVE DETAIL LAYOUT ──────────────────── */
+@media (min-width: 768px) {
+  .detail-layout {
+    grid-template-columns: 2fr 1fr !important;
+  }
+}
