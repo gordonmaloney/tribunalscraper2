@@ -1,7 +1,6 @@
-import React, { createContext, useState, useMemo } from "react";
+import { useState, useMemo } from "react";
 import decisions from "../data/decisions.json";
-
-export const SearchContext = createContext();
+import { SearchContext } from "./searchContextObject";
 
 export const SearchProvider = ({ children }) => {
   const allRules = useMemo(

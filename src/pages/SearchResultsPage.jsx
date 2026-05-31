@@ -1,10 +1,12 @@
-import React, { useContext, useState, useEffect } from 'react';
-import { SearchContext } from '../context/SearchContext';
+import { useContext, useState, useEffect } from 'react';
+import { SearchContext } from '../context/searchContextObject';
 import decisions from '../data/decisions.json';
 import repeatOffenders from '../data/repeatOffenders.json';
 import { ruleDescriptions } from '../data/RuleDescriptions';
-import { Link, useSearchParams } from 'react-router-dom';
-import { Search, Filter, X, ChevronDown, ChevronUp, AlertCircle, ExternalLink } from 'lucide-react';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
+import { Search, Filter, ChevronDown, ChevronUp, AlertCircle, FileText, Bookmark, Star } from 'lucide-react';
+import { useAuth } from '../context/useAuth';
+import LoginRequiredModal from '../components/LoginRequiredModal';
 
 const SearchResultsPage = () => {
   const {
@@ -33,6 +35,7 @@ const SearchResultsPage = () => {
   } = useContext(SearchContext);
 
   const [searchParams] = useSearchParams();
+  const navigate = useNavigate();
   const locationParam = searchParams.get('location');
   
   useEffect(() => {
@@ -40,10 +43,13 @@ const SearchResultsPage = () => {
       setLocationFilter(locationParam);
       setHideRejected(false);
     }
-  }, [locationParam]);
+  }, [locationParam, setHideRejected, setLocationFilter]);
 
   const [page, setPage] = useState(1);
+  const [showLoginRequired, setShowLoginRequired] = useState(false);
+  const [bookmarkError, setBookmarkError] = useState("");
   const ITEMS_PER_PAGE = 20;
+  const { isAuthenticated, savedCaseRefs, toggleSaveCase } = useAuth();
 
   const handleRulesChange = (ruleValue) => {
     if (ruleValue === 'all') {
@@ -123,7 +129,55 @@ const SearchResultsPage = () => {
     return { matching: matchedCases.size > 0, case_refs: Array.from(matchedCases) };
   };
 
-  const truncate = (text = "", maxLength = 150) => text.length > maxLength ? `${text.substring(0, maxLength)}…` : text;
+  const truncate = (text = "", maxLength = 150) => text.length > maxLength ? `${text.substring(0, maxLength).trim()}…` : text;
+
+  const stripMarker = (line = "") =>
+    line
+      .replace(/^[\s\u2022\u2023\u25E6\u2043\u2219\uF0B7\u00B7]+/, "")
+      .trim()
+      .toLowerCase()
+      .replace(/[:.]$/, "");
+
+  const isLikelyHeadingLine = (line = "") => {
+    const trimmed = line.trim();
+    if (!trimmed || trimmed.length > 70) return false;
+    if (/^(?:\[\d+\]|\d+[.)])\s+/.test(trimmed)) return false;
+    if (/[.!?]$/.test(trimmed) && !/:$/.test(trimmed)) return false;
+    return /^[A-Z][A-Za-z0-9’'()\-/, ]+:?$/.test(trimmed);
+  };
+
+  const getDecisionPreview = (rawText = "") => {
+    if (!rawText) return null;
+
+    const lines = rawText.replace(/\r\n?/g, "\n").split("\n");
+    const decisionLineIndex = lines.findIndex((line) => {
+      const marker = stripMarker(line);
+      return marker === "decision" || marker === "summary of decision";
+    });
+    if (decisionLineIndex < 0) return null;
+
+    const decisionLines = [];
+    let started = false;
+
+    for (let i = decisionLineIndex + 1; i < lines.length; i += 1) {
+      const current = lines[i].trim();
+      if (!current) {
+        if (started) break;
+        continue;
+      }
+
+      started = true;
+      const normalizedCurrent = stripMarker(current);
+      if (normalizedCurrent !== "decision" && isLikelyHeadingLine(current)) break;
+      decisionLines.push(current);
+    }
+
+    if (!decisionLines.length) return null;
+
+    const paragraph = decisionLines.join(" ").replace(/\s+/g, " ").trim();
+    if (!paragraph) return null;
+    return paragraph.length <= 400 ? paragraph : truncate(paragraph, 350);
+  };
   
   const getRuleDesc = (rule) => {
     const m = rule?.match(/(\d+A?)/);
@@ -132,14 +186,15 @@ const SearchResultsPage = () => {
 
   return (
     <div className="container" style={{ padding: '2rem 1rem' }}>
+      <LoginRequiredModal isOpen={showLoginRequired} onClose={() => setShowLoginRequired(false)} />
       <div style={{ marginBottom: '2rem' }}>
-        <h1 style={{ fontSize: '2rem', marginBottom: '0.5rem', color: 'var(--lr-green-dark)' }}>Search Decisions</h1>
+        <h1 style={{ fontSize: '2.25rem', marginBottom: '0.5rem', color: 'var(--ta-green-dark)' }}>Search Decisions</h1>
         <p style={{ color: 'var(--muted-text)', fontSize: '1.1rem' }}>
           Search First-tier Tribunal decisions to find precedents, patterns and landlord histories.
         </p>
       </div>
 
-      <div className="card card-padding" style={{ marginBottom: '2rem' }}>
+      <div className="card card-padding filter-panel" style={{ marginBottom: '2rem' }}>
         <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '1rem' }}>
             <div className="form-group">
@@ -165,7 +220,7 @@ const SearchResultsPage = () => {
           </div>
 
           {showAdvanced && (
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem', marginTop: '1rem', paddingTop: '1rem', borderTop: '1px solid var(--border)' }}>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem', marginTop: '1rem', paddingTop: '1rem', borderTop: '1px solid var(--border-subtle)' }}>
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '1rem' }}>
                 <div className="form-group">
                   <label className="form-label">Date From</label>
@@ -191,7 +246,7 @@ const SearchResultsPage = () => {
                     Toggle All
                   </button>
                 </div>
-                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', padding: '12px', border: '1px solid var(--border-medium)', borderRadius: '8px', backgroundColor: 'rgba(255,255,255,0.5)' }}>
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', padding: '12px', border: '1px solid var(--border-medium)', borderRadius: '8px', backgroundColor: 'var(--panel-soft)' }}>
                   {allTypes.map(t => (
                     <div 
                       key={t} 
@@ -225,7 +280,7 @@ const SearchResultsPage = () => {
                     Toggle All
                   </button>
                 </div>
-                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', maxHeight: '200px', overflowY: 'auto', padding: '12px', border: '1px solid var(--border-medium)', borderRadius: '8px', backgroundColor: 'rgba(255,255,255,0.5)' }}>
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', maxHeight: '200px', overflowY: 'auto', padding: '12px', border: '1px solid var(--border-medium)', borderRadius: '8px', backgroundColor: 'var(--panel-soft)' }}>
                   {allRules.map(r => {
                     const desc = getRuleDesc(r);
                     return (
@@ -271,7 +326,7 @@ const SearchResultsPage = () => {
             </button>
 
             {filtersActive && (
-              <button className="btn btn-text" onClick={resetFilters} style={{ color: 'red' }}>
+              <button className="btn btn-text" onClick={resetFilters} style={{ color: 'var(--ta-red)' }}>
                 Clear all
               </button>
             )}
@@ -295,9 +350,12 @@ const SearchResultsPage = () => {
       </div>
 
       <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem', marginBottom: '3rem' }}>
+        {bookmarkError && (
+          <div className="repeat-alert" style={{ marginTop: 0 }}>{bookmarkError}</div>
+        )}
         {paginated.length === 0 ? (
           <div className="card card-padding" style={{ textAlign: 'center', padding: '4rem 2rem' }}>
-            <Search size={48} style={{ color: 'var(--border)', margin: '0 auto 1rem' }} />
+            <Search size={48} style={{ color: 'var(--border-medium)', margin: '0 auto 1rem' }} />
             <h3 style={{ marginBottom: '0.5rem' }}>No cases found</h3>
             <p style={{ color: 'var(--muted-text)' }}>Try adjusting your filters or search terms.</p>
             {filtersActive && (
@@ -311,70 +369,150 @@ const SearchResultsPage = () => {
             const ruleDesc = getRuleDesc(d.rule);
             const appRepeat = getRepeatInfo(d.applicant);
             const resRepeat = getRepeatInfo(d.respondent);
+            const decisionPath = `/decision/${encodeURIComponent(d.case_ref)}`;
+            const isSaved = savedCaseRefs.includes(d.case_ref);
 
             return (
-              <div key={idx} className="card card-padding">
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '1rem', flexWrap: 'wrap', gap: '1rem' }}>
-                  <div>
-                    <h3 style={{ fontSize: '1.25rem', marginBottom: '0.25rem' }}>{d.case_ref}</h3>
-                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem', marginTop: '0.5rem' }}>
-                      <span className="chip">{d.date}</span>
-                      {d.rule && <span className="chip" style={{ backgroundColor: 'var(--page-bg)', color: 'var(--text)' }}>{d.rule} {ruleDesc && `- ${ruleDesc}`}</span>}
-                      {d.rejected && <span className="chip" style={{ backgroundColor: '#fee2e2', color: '#b91c1c' }}>Rejected</span>}
-                    </div>
+              <div
+                key={idx}
+                className="card result-card"
+                role="link"
+                tabIndex={0}
+                onClick={() => navigate(decisionPath)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    navigate(decisionPath);
+                  }
+                }}
+                style={{ cursor: 'pointer' }}
+              >
+                <div className="result-header">
+                  <div className="result-icon">
+                    <FileText size={28} strokeWidth={2} />
                   </div>
-                  <div style={{ display: 'flex', gap: '0.5rem' }}>
-                    <Link to={`/decision/${encodeURIComponent(d.case_ref)}`} className="btn btn-primary">
-                      View details
-                    </Link>
-                    {d.url && (
-                      <a href={d.url} target="_blank" rel="noopener noreferrer" className="btn btn-secondary" title="View on First-tier Tribunal">
-                        <ExternalLink size={18} />
-                      </a>
-                    )}
-                  </div>
-                </div>
 
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))', gap: '1rem', marginBottom: '1rem', padding: '1rem', backgroundColor: 'var(--page-bg)', borderRadius: '8px' }}>
-                  {d.address && (
-                    <div>
-                      <strong style={{ display: 'block', fontSize: '0.85rem', color: 'var(--muted-text)' }}>Address</strong>
-                      <span>{d.address}</span>
-                    </div>
-                  )}
-                  {d.applicant && (
-                    <div>
-                      <strong style={{ display: 'block', fontSize: '0.85rem', color: 'var(--muted-text)' }}>Applicant</strong>
-                      <span>{Array.isArray(d.applicant) ? d.applicant.join(', ') : d.applicant}</span>
-                      {appRepeat.matching && (
-                        <div style={{ color: '#b91c1c', fontSize: '0.85rem', marginTop: '0.25rem', display: 'flex', alignItems: 'center', gap: '0.25rem' }}>
-                          <AlertCircle size={14} /> Also in {appRepeat.case_refs.length - 1} other cases
+                  <div className="result-meta">
+                    <h3 style={{ fontSize: '1.25rem', marginBottom: '0.5rem', fontFamily: 'var(--font-heading)', letterSpacing: '0.03em', textTransform: 'uppercase', wordBreak: 'break-word' }}>
+                      {d.case_ref}
+                      {d.rejected && <span className="chip chip-danger" style={{ marginLeft: '8px', verticalAlign: 'middle' }}>Rejected</span>}
+                    </h3>
+                    
+                    <div style={{ display: 'flex', flexDirection: 'column', gap: '0.25rem', fontSize: '0.9rem', color: 'var(--text)' }}>
+                      {d.rule && <div><strong>Rule:</strong> {d.rule} {ruleDesc && `(${ruleDesc})`}</div>}
+                      {d.address && <div><strong>Address:</strong> {d.address}</div>}
+                      {d.date && <div><strong>Date:</strong> {d.date}</div>}
+                      
+                      {/* Additional fields to retain functionality */}
+                      {d.applicant && (
+                        <div style={{ marginTop: '0.25rem' }}>
+                          <strong>Applicant:</strong> {Array.isArray(d.applicant) ? d.applicant.join(', ') : d.applicant}
+                          {appRepeat.matching && (() => {
+                            const otherCases = appRepeat.case_refs.filter((c) => c !== d.case_ref);
+                            if (!otherCases.length) return null;
+                            return (
+                              <div style={{ color: 'var(--ta-red)', fontSize: '0.8rem', marginTop: '0.2rem', display: 'flex', alignItems: 'flex-start', gap: '0.25rem', flexWrap: 'wrap' }}>
+                                <AlertCircle size={12} style={{ marginTop: '2px', flexShrink: 0 }} />
+                                <span>
+                                  also appears in:{" "}
+                                  {otherCases.map((cR, index) => (
+                                    <span key={`${d.case_ref}-app-${cR}`}>
+                                      <Link to={`/decision/${encodeURIComponent(cR)}`} style={{ color: 'var(--ta-red)', textDecoration: 'underline' }} onClick={(e) => e.stopPropagation()}>
+                                        {cR}
+                                      </Link>
+                                      {index < otherCases.length - 1 ? ', ' : ''}
+                                    </span>
+                                  ))}
+                                </span>
+                              </div>
+                            );
+                          })()}
+                        </div>
+                      )}
+                      {d.respondent && (
+                        <div style={{ marginTop: '0.25rem' }}>
+                          <strong>Respondent:</strong> {Array.isArray(d.respondent) ? d.respondent.join(', ') : d.respondent}
+                          {resRepeat.matching && (() => {
+                            const otherCases = resRepeat.case_refs.filter((c) => c !== d.case_ref);
+                            if (!otherCases.length) return null;
+                            return (
+                              <div style={{ color: 'var(--ta-red)', fontSize: '0.8rem', marginTop: '0.2rem', display: 'flex', alignItems: 'flex-start', gap: '0.25rem', flexWrap: 'wrap' }}>
+                                <AlertCircle size={12} style={{ marginTop: '2px', flexShrink: 0 }} />
+                                <span>
+                                  also appears in:{" "}
+                                  {otherCases.map((cR, index) => (
+                                    <span key={`${d.case_ref}-res-${cR}`}>
+                                      <Link to={`/decision/${encodeURIComponent(cR)}`} style={{ color: 'var(--ta-red)', textDecoration: 'underline' }} onClick={(e) => e.stopPropagation()}>
+                                        {cR}
+                                      </Link>
+                                      {index < otherCases.length - 1 ? ', ' : ''}
+                                    </span>
+                                  ))}
+                                </span>
+                              </div>
+                            );
+                          })()}
                         </div>
                       )}
                     </div>
-                  )}
-                  {d.respondent && (
-                    <div>
-                      <strong style={{ display: 'block', fontSize: '0.85rem', color: 'var(--muted-text)' }}>Respondent</strong>
-                      <span>{Array.isArray(d.respondent) ? d.respondent.join(', ') : d.respondent}</span>
-                      {resRepeat.matching && (
-                        <div style={{ color: '#b91c1c', fontSize: '0.85rem', marginTop: '0.25rem', display: 'flex', alignItems: 'center', gap: '0.25rem' }}>
-                          <AlertCircle size={14} /> Also in {resRepeat.case_refs.length - 1} other cases
-                        </div>
-                      )}
-                    </div>
-                  )}
+                  </div>
                 </div>
 
-                <div>
-                  <strong style={{ display: 'block', fontSize: '0.85rem', color: 'var(--muted-text)', marginBottom: '0.25rem' }}>Excerpt</strong>
-                  <p style={{ color: 'var(--text)', fontSize: '0.95rem', lineHeight: 1.5 }}>
-                    {d.summary ? (
-                      <><strong>AI Summary:</strong> {d.summary}</>
-                    ) : (
-                      truncate(d.text?.trim().replace(/^1/, "").trim(), 250)
-                    )}
-                  </p>
+                <div className="result-snippet">
+                  {d.summary ? (
+                    <>{d.summary} </>
+                  ) : (
+                    (() => {
+                      const decisionPreview = getDecisionPreview(d.text);
+                      const fallbackPreview = truncate((d.text || "").replace(/\s+/g, " ").trim(), 350);
+                      return (
+                        <>
+                          {decisionPreview ? (
+                            <>
+                              <strong>Decision</strong>
+                              <br />
+                              {decisionPreview}{" "}
+                            </>
+                          ) : (
+                            <>{fallbackPreview} </>
+                          )}
+                        </>
+                      );
+                    })()
+                  )}
+                  <Link to={decisionPath} style={{ color: 'var(--ta-green)', fontWeight: 600 }} onClick={(e) => e.stopPropagation()}>Read more</Link>
+                </div>
+
+                <div className="result-actions">
+                  <Link to={decisionPath} className="btn btn-primary" style={{ width: '100%', padding: '10px 8px', fontSize: '13px', fontFamily: 'var(--font-heading)', letterSpacing: '0.05em', textTransform: 'uppercase' }} onClick={(e) => e.stopPropagation()}>
+                    See More
+                  </Link>
+                  {d.url && (
+                    <a href={d.url} target="_blank" rel="noopener noreferrer" className="btn btn-secondary" style={{ width: '100%', padding: '10px 8px', fontSize: '13px', fontFamily: 'var(--font-heading)', letterSpacing: '0.05em', textTransform: 'uppercase' }} onClick={(e) => e.stopPropagation()}>
+                      View on FTT
+                    </a>
+                  )}
+                  <button
+                    type="button"
+                    className={`btn ${isSaved ? 'btn-bookmarked' : 'btn-secondary'}`}
+                    style={{ width: '100%', padding: '10px 8px', fontSize: '13px', fontFamily: 'var(--font-heading)', letterSpacing: '0.05em', textTransform: 'uppercase' }}
+                    onClick={async (e) => {
+                      e.stopPropagation();
+                      setBookmarkError("");
+                      if (!isAuthenticated) {
+                        setShowLoginRequired(true);
+                        return;
+                      }
+                      try {
+                        await toggleSaveCase(d.case_ref);
+                      } catch (err) {
+                        setBookmarkError(err.message || "Could not bookmark case");
+                      }
+                    }}
+                  >
+                    {isSaved ? <Star size={14} fill="currentColor" /> : <Bookmark size={14} />}
+                    {isSaved ? "Bookmarked" : "Bookmark"}
+                  </button>
                 </div>
               </div>
             );

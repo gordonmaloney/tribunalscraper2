@@ -1,5 +1,3 @@
-import React from 'react';
-
 const brushVariants = [
   { src: "/brand-assets/brush-contacts.png", transform: "rotate(-1.4deg)" },
   { src: "/brand-assets/brush-messages.png", transform: "rotate(0.9deg)" },

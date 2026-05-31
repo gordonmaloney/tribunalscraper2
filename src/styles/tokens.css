@@ -1,38 +1,83 @@
 :root {
-  /* Reachout light-mode palette */
-  --ta-green: #4f9f68;
-  --ta-green-dark: #377349;
-  --ta-green-subtle: rgba(79, 159, 104, 0.09);
-  --ta-green-border: rgba(79, 159, 104, 0.28);
-  --ta-red: #d36a58;
+  /* ReachOut / Living Rent-inspired light-mode palette */
+  --ta-green: #087f3d;
+  --ta-green-dark: #045f2d;
+  --ta-green-soft: #4f9f68;
+  --ta-green-subtle: rgba(8, 127, 61, 0.09);
+  --ta-green-border: rgba(8, 127, 61, 0.3);
+  --ta-red: #c94f43;
+  --ta-red-subtle: rgba(201, 79, 67, 0.1);
+  --ta-red-border: rgba(201, 79, 67, 0.34);
 
-  --page-bg: #f1f4f3;
-  --page-bg-2: #e8edeb;
-  --card-bg: rgba(255, 255, 255, 0.68);
+  --page-bg: #f6f7f2;
+  --page-bg-2: #e9efe9;
+  --card-bg: rgba(255, 255, 255, 0.84);
+  --header-bg: rgba(255, 255, 255, 0.92);
+  --surface-bg: #ffffff;
+  --surface-soft: rgba(255, 255, 255, 0.58);
+  --panel-soft: rgba(255, 255, 255, 0.5);
+  --body-tint-green: rgba(8, 127, 61, 0.055);
+  --body-tint-red: rgba(201, 79, 67, 0.08);
 
-  --text: #151d17;
-  --text-ink: #1b221c;
-  --muted-text: #596760;
-  --muted-strong: rgba(21, 29, 23, 0.82);
-  --border-subtle: rgba(21, 29, 23, 0.11);
-  --border-medium: rgba(21, 29, 23, 0.22);
-  --divider: rgba(21, 29, 23, 0.2);
+  --text: #172019;
+  --text-ink: #08150d;
+  --muted-text: #55645a;
+  --muted-strong: rgba(23, 32, 25, 0.82);
+  --border-subtle: rgba(8, 21, 13, 0.12);
+  --border-medium: rgba(8, 21, 13, 0.24);
+  --divider: rgba(8, 21, 13, 0.2);
 
-  --focus-ring: rgba(54, 124, 77, 0.2);
-  --green-glow: 0 0 0 1px rgba(54, 124, 77, 0.2);
+  --focus-ring: rgba(8, 127, 61, 0.2);
+  --green-glow: 0 0 0 1px rgba(8, 127, 61, 0.2);
 
   /* Shadows */
-  --shadow-soft: 0 4px 12px rgba(27, 38, 31, 0.08);
-  --shadow-hover: 0 10px 24px rgba(27, 38, 31, 0.14);
-  --border-glow: 0 4px 10px rgba(0, 0, 0, 0.08);
+  --shadow-soft: 0 4px 12px rgba(8, 21, 13, 0.08);
+  --shadow-hover: 0 10px 24px rgba(8, 21, 13, 0.13);
+  --border-glow: 0 4px 10px rgba(8, 21, 13, 0.1);
 
   /* Radii */
-  --radius-card: 18px;
-  --radius-button: 10px;
+  --radius-card: 8px;
+  --radius-button: 8px;
   --radius-chip: 999px;
 
-  /* Typography — matching Reachout exactly */
+  /* Typography */
   --font-heading: "Bebas Neue", sans-serif;
   --font-body: "Roboto", sans-serif;
   --font-mono: "Space Mono", monospace;
+}
+
+:root[data-theme="dark"] {
+  --ta-green: #4fa56d;
+  --ta-green-dark: #78c08f;
+  --ta-green-soft: #387b4f;
+  --ta-green-subtle: rgba(79, 165, 109, 0.14);
+  --ta-green-border: rgba(79, 165, 109, 0.42);
+  --ta-red: #f08a7d;
+  --ta-red-subtle: rgba(240, 138, 125, 0.14);
+  --ta-red-border: rgba(240, 138, 125, 0.45);
+
+  --page-bg: #101613;
+  --page-bg-2: #17211c;
+  --card-bg: rgba(20, 30, 24, 0.88);
+  --header-bg: rgba(16, 22, 19, 0.92);
+  --surface-bg: #19251f;
+  --surface-soft: rgba(26, 38, 31, 0.82);
+  --panel-soft: rgba(27, 38, 32, 0.78);
+  --body-tint-green: rgba(79, 165, 109, 0.12);
+  --body-tint-red: rgba(240, 138, 125, 0.12);
+
+  --text: #e4eee7;
+  --text-ink: #f2f8f4;
+  --muted-text: #afc0b4;
+  --muted-strong: rgba(228, 238, 231, 0.82);
+  --border-subtle: rgba(228, 238, 231, 0.16);
+  --border-medium: rgba(228, 238, 231, 0.28);
+  --divider: rgba(228, 238, 231, 0.24);
+
+  --focus-ring: rgba(79, 165, 109, 0.3);
+  --green-glow: 0 0 0 1px rgba(79, 165, 109, 0.32);
+
+  --shadow-soft: 0 4px 12px rgba(0, 0, 0, 0.35);
+  --shadow-hover: 0 10px 24px rgba(0, 0, 0, 0.42);
+  --border-glow: 0 4px 10px rgba(0, 0, 0, 0.32);
 }
