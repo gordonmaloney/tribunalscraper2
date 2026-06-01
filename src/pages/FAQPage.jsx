@@ -1,55 +1,122 @@
-const faqItems = [
-  {
-    question: "What does Tribunal Scraper do?",
-    answer:
-      "Tribunal Scraper turns published tribunal PDF decisions into searchable records so you can quickly find similar cases, check outcomes, and spot repeat patterns.",
-  },
-  {
-    question: "How fresh is the data?",
-    answer:
-      "The dataset is updated in batch runs. We will add clearer update timestamps and ingest status indicators in a future pass.",
-  },
-  {
-    question: "Can I search by landlord or address?",
-    answer:
-      "Yes. Use the search page to query case text and filter by location, rules, dates, and case type. Landlord and respondent names appear within records when available.",
-  },
-  {
-    question: "What are repeat occurrences?",
-    answer:
-      "Repeat occurrences flag when a party appears in multiple cases in the current dataset. It is intended as a quick signal, not a legal conclusion.",
-  },
-  {
-    question: "Who is this for?",
-    answer:
-      "This tool is for tenant organisers and casework teams who need fast access to precedent and case histories while preparing support and strategy.",
-  },
-];
+const DisclaimerPage = () => {
+  const paragraphStyle = {
+    color: "var(--muted-text)",
+    fontSize: "1.05rem",
+    lineHeight: 1.7,
+    marginTop: "1rem",
+  };
 
-const FAQPage = () => {
+  const headingStyle = {
+    marginTop: "2rem",
+    marginBottom: "0.75rem",
+    color: "var(--ta-green-dark)",
+  };
+
   return (
     <div className="container" style={{ padding: "2rem 1rem 4rem" }}>
-      <div style={{ marginBottom: "2rem" }}>
-        <h1 style={{ fontSize: "2.25rem", marginBottom: "0.5rem", color: "var(--ta-green-dark)" }}>
-          Frequently Asked Questions
+      <div
+        className="card card-padding"
+        style={{ maxWidth: "860px", margin: "0 auto" }}
+      >
+        <h1
+          style={{
+            fontSize: "2.25rem",
+            marginBottom: "0.75rem",
+            color: "var(--ta-green-dark)",
+          }}
+        >
+          Disclaimer
         </h1>
-        <p style={{ color: "var(--muted-text)", fontSize: "1.05rem" }}>
-          Placeholder content for now. We will replace this with final copy and guidance.
-        </p>
-      </div>
 
-      <div style={{ display: "grid", gap: "12px" }}>
-        {faqItems.map((item) => (
-          <section key={item.question} className="card card-padding">
-            <h2 style={{ fontSize: "1.35rem", marginBottom: "0.55rem", color: "var(--text-ink)" }}>
-              {item.question}
-            </h2>
-            <p style={{ color: "var(--muted-text)", lineHeight: 1.65 }}>{item.answer}</p>
-          </section>
-        ))}
+        <p style={paragraphStyle}>
+          This site republishes information that is already publicly available
+          from the Housing and Property Chamber of the First-tier Tribunal for
+          Scotland.
+        </p>
+
+        <p style={paragraphStyle}>
+          The site works by automatically downloading tribunal decisions and
+          converting PDF documents into searchable text. As part of that
+          process, documents may be converted from PDF to plain text,
+          categorised, indexed, or linked to locations and other metadata.
+        </p>
+
+        <p style={paragraphStyle}>
+          These processing steps are automated and may occasionally introduce
+          errors, omissions, inaccuracies, or misclassifications. Property
+          addresses, landlord names, and other metadata shown on this site are
+          generated automatically from tribunal decisions and may occasionally
+          be incomplete, inaccurate, duplicated, or attributed incorrectly.
+        </p>
+
+        <p style={paragraphStyle}>
+          The information provided on this site is intended to make tribunal
+          decisions easier to search, filter, and analyse. It should not be
+          relied upon as a substitute for the original tribunal decision.
+        </p>
+
+        <p style={paragraphStyle}>
+          The original decision documents published by the First-tier Tribunal
+          for Scotland remain the authoritative source. If any information
+          displayed on this site appears unclear, incomplete, inaccurate, or
+          important to a decision you are making, you should consult the
+          original tribunal document. In the event of any discrepancy, the
+          original tribunal document should be treated as authoritative.
+        </p>
+
+        <h2 style={headingStyle}>Important limitations</h2>
+
+        <p style={paragraphStyle}>
+          Tribunal decisions are a snapshot in time. A decision recorded on this
+          site may relate to circumstances that have since changed. Ownership,
+          management arrangements, property conditions, and other relevant facts
+          may no longer be current.
+        </p>
+
+        <p style={paragraphStyle}>
+          The existence of a tribunal decision should not be taken as evidence
+          of a landlord&apos;s current conduct, nor should the absence of
+          tribunal decisions be taken as evidence of compliance, good practice,
+          or the absence of problems.
+        </p>
+
+        <p style={paragraphStyle}>
+          This site does not provide any guarantee regarding the current status
+          or outcome of any case. Decisions may be subject to appeal, review,
+          correction, or other subsequent proceedings which may not be reflected
+          in the information displayed here.
+        </p>
+
+        <p style={paragraphStyle}>
+          While we aim to keep the database up to date, updates are carried out
+          by volunteers and may not occur immediately after new decisions are
+          published. We cannot guarantee that all decisions currently available
+          on the First-tier Tribunal website are included in this database, nor
+          that information displayed here reflects the most recent developments
+          in a case.
+        </p>
+
+        <p style={paragraphStyle}>
+          Users should always consult the original tribunal documents and, where
+          relevant, the official tribunal website before relying on any
+          information contained in this database.
+        </p>
+
+        <p style={paragraphStyle}>
+          To the fullest extent permitted by law, the operators of this site
+          make no representations or warranties regarding the accuracy,
+          completeness, or currency of the extracted data and accept no
+          liability for any loss, damage, or consequences arising from its use.
+        </p>
+
+        <p style={paragraphStyle}>
+          If you believe information has been extracted incorrectly or that a
+          decision has been attributed to the wrong person or property, please
+          contact us and we will investigate.
+        </p>
       </div>
     </div>
   );
 };
 
-export default FAQPage;
+export default DisclaimerPage;

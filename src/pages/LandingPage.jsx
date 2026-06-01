@@ -12,7 +12,7 @@ const LandingPage = () => {
             className="kicker"
             style={{ marginBottom: "1.25rem", fontSize: "12px" }}
           >
-            Built for Living Rent member defence
+            Built for Living Rent member defence teams
           </span>
 
           <h1
@@ -36,10 +36,11 @@ const LandingPage = () => {
               lineHeight: 1.65,
             }}
           >
-            Tribunal decisions are published as PDFs, making them hard to search
-            and analyse. This tool turns them into a searchable database to help
-            you find precedents, identify patterns, and look up landlord case
-            histories.
+            The Housing Tribunal is required to publish their rulings, but they
+            do it in ways that make it almost impossible to search through,
+            filter or analyse. This tool turns them into a searchable database
+            to help you find precedents and examples, identify patterns, and get
+            local breakdowns.
           </p>
 
           <Link
@@ -71,7 +72,7 @@ const LandingPage = () => {
             }}
           >
             Quickly locate similar cases and previous rulings to strengthen your
-            defence and build stronger arguments.
+            hand in negotiations
           </p>
         </div>
 
@@ -100,7 +101,7 @@ const LandingPage = () => {
             <Search size={22} />
           </div>
           <h3 style={{ fontSize: "24px", marginBottom: "10px" }}>
-            Powerful filters
+            Search and browse
           </h3>
           <p
             style={{
@@ -111,7 +112,7 @@ const LandingPage = () => {
             }}
           >
             Search rulings, issues, legislation, parties, case notes, or by
-            city, council area, and postcode.
+            location or issue.
           </p>
         </div>
       </div>

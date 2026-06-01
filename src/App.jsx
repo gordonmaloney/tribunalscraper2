@@ -6,9 +6,11 @@ import Header from './components/Header';
 import LandingPage from './pages/LandingPage';
 import SearchResultsPage from './pages/SearchResultsPage';
 import DecisionDetailPage from './pages/DecisionDetailPage';
-import FAQPage from './pages/FAQPage';
+import DisclaimerPage from './pages/FAQPage';
+import PrivacyPolicyPage from './pages/PrivacyPolicyPage';
 import AuthPage from './pages/AuthPage';
 import SavedCasesPage from './pages/SavedCasesPage';
+import Footer from './components/Footer';
 
 function App() {
   const [theme, setTheme] = useState(() => {
@@ -37,12 +39,15 @@ function App() {
             <Routes>
               <Route path="/" element={<LandingPage />} />
               <Route path="/search" element={<SearchResultsPage />} />
-              <Route path="/faq" element={<FAQPage />} />
+              <Route path="/faq" element={<DisclaimerPage />} />
+              <Route path="/disclaimer" element={<DisclaimerPage />} />
+              <Route path="/privacy" element={<PrivacyPolicyPage />} />
               <Route path="/auth" element={<AuthPage />} />
               <Route path="/saved" element={<SavedCasesPage />} />
               <Route path="/decision/:caseRef" element={<DecisionDetailPage />} />
             </Routes>
           </main>
+          <Footer />
         </SearchProvider>
       </AuthProvider>
     </Router>

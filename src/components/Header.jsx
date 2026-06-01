@@ -1,5 +1,5 @@
 import { Link, useLocation } from 'react-router-dom';
-import { Search, CircleHelp, ExternalLink, Moon, Sun, Bookmark, LogIn, LogOut, Menu, X } from 'lucide-react';
+import { Search, ExternalLink, Moon, Sun, Bookmark, LogIn, LogOut, Menu, X } from 'lucide-react';
 import { useAuth } from '../context/useAuth';
 import { useEffect, useRef, useState } from 'react';
 
@@ -97,14 +97,6 @@ const Header = ({ theme, onToggleTheme }) => {
             >
               <Search size={14} />
               Search
-            </Link>
-            <Link
-              to="/faq"
-              className={`nav-link ${location.pathname.startsWith('/faq') ? 'active' : ''}`}
-              onClick={() => setMobileMenuOpen(false)}
-            >
-              <CircleHelp size={14} />
-              FAQ
             </Link>
             {isAuthenticated && (
               <Link

@@ -192,6 +192,13 @@ const SearchResultsPage = () => {
         <p style={{ color: 'var(--muted-text)', fontSize: '1.1rem' }}>
           Search First-tier Tribunal decisions to find precedents, patterns and landlord histories.
         </p>
+        <p style={{ color: 'var(--muted-text)', fontSize: '0.95rem', marginTop: '0.75rem' }}>
+          Data may contain scraping errors. Always verify against the Tribunal website.{" "}
+          <Link to="/disclaimer" style={{ color: 'var(--ta-green)', textDecoration: 'underline' }}>
+            Read disclaimer
+          </Link>
+          .
+        </p>
       </div>
 
       <div className="card card-padding filter-panel" style={{ marginBottom: '2rem' }}>

@@ -355,6 +355,15 @@ const DecisionDetailPage = () => {
       <button onClick={() => navigate(-1)} className="btn btn-text" style={{ marginBottom: '1rem', display: 'inline-flex', alignItems: 'center', gap: '0.5rem', fontWeight: 500 }}>
         <ArrowLeft size={18} /> Back to results
       </button>
+      <div className="card" style={{ marginBottom: '1.25rem', padding: '0.85rem 1rem', borderStyle: 'dashed' }}>
+        <p style={{ margin: 0, color: 'var(--muted-text)', fontSize: '0.95rem' }}>
+          This record is scraped and may contain errors. Always verify with the original Tribunal source.{" "}
+          <Link to="/disclaimer" style={{ color: 'var(--ta-green)', textDecoration: 'underline' }}>
+            Read disclaimer
+          </Link>
+          .
+        </p>
+      </div>
 
       <div style={{ display: 'flex', flexDirection: 'column', gap: '2rem' }}>
         
